@@ -263,14 +263,6 @@ var s=$('sub');s.hidden=!U;if(U)s.innerHTML=PRI.map(lk).join('')+'<span class="m
 var m=$('main');
 if(!U&&PRI.some(function(p){return p[0]==route}))route='home';syncUrl();
 var f={home:home,why:why,refs:refs,news:news,dash:dash,lib:lib,games:games,lb:board,me:me}[route];m.className=route=='home'?'wide':'';m.innerHTML=f();$('foot').innerHTML=footHtml()}
-/* ===== ABOUT US CONTENT (edit here): the About page is built from this block ===== */
-var ABOUT={
-intro:'AxonEDU is a free AI-literacy portal built by students for students in grades 9 to 12.',
-mission:'We believe every student should understand the technology that is changing school and work, and should know how to use it honestly. Replace this paragraph with your own mission statement.',
-story:['Write how the project started here. For example: who came up with the idea, what problem you noticed, and when you began building.','Write what you built and what you learned here. For example: the lessons you wrote, the games you made, and who helped you.'],
-values:[['Learn by doing','Short lessons, then a quiz, then games. Practice from memory is how knowledge sticks.'],['Use AI honestly','We teach students to follow school rules, disclose AI help, and do their own thinking.'],['Check everything','AI can sound sure and be wrong. We show students how to verify what they read.']],
-team:[['Team member name','Role','One or two sentences about this person.'],['Team member name','Role','One or two sentences about this person.'],['Team member name','Role','One or two sentences about this person.']],
-contact:'Add a contact email or your school name here.'};
 /* ===== DOWNLOADS (edit here): [name, link, description] ===== */
 var DOWNLOADS=[
 ['Copyright Checklist','https://raw.githubusercontent.com/AK9099080/Website20262027/refs/heads/main/public-downloads/2027%20HS%20Webmaster%20Copywrite%20Checklist.pdf','A checklist for using copyrighted material and AI-generated work in school projects.'],
