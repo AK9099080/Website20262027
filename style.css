@@ -78,34 +78,17 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 32px;
+  padding: 30px 32px;
   position: sticky;
   top: 0;
   z-index: 50;
   gap: 16px;
 }
 
-.top .logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 900;
-  font-size: 24px;
-  color: var(--pri);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.top .logo em {
-  font-style: normal;
-  color: var(--pri2);
-}
-
-.top .logo svg {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--pri2);
+.top .logo img {
+  width: 256px;
+  height: 256px;
+  display: block;
 }
 
 .top .nav {
