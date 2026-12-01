@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AxonEDU | Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="#/" onclick="go('home');return false"><img src="https://github.com/AK9099080/Website20262027/blob/main/img/home-logo.png?raw=true" alt="AxonEDU" style="width:40px;height:40px;border-radius:10px;display:block" onerror="this.style.display='none'"><span>Axon<em>EDU</em></span></a>
+  <div class="nav" id="nav"></div>
+  <div id="auth"></div>
+</div>
+<div class="sub" id="sub" hidden></div>
+<main id="main"></main>
+<div id="modal"></div>
+<div id="gov" hidden></div>
+<footer id="foot"></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+<script>route='dash';render();</script>
+</body>
+</html>
