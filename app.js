@@ -345,7 +345,7 @@ U={id:id,name:p.data.username,xp:p.data.xp,av:Math.min(p.data.avatar||0,AVS.leng
 U.wins=U.st.raceWins||0;
 await loadFriends();
 QUIET=true;chk();QUIET=false;startInbox();return true}
-async function init(){route=pathRoute();if(sb){try{var r=await sb.auth.getSession();if(r.data.session)await loadUser(r.data.session.user.id)}catch(e){}}render();if(U&&route=='lb')loadBoard();if(U&&route=='games')loadDuels()}
+async function init(forcedRoute){if(forcedRoute)route=forcedRoute;else route=pathRoute();render();if(sb){try{var r=await sb.auth.getSession();if(r.data.session){await loadUser(r.data.session.user.id);render()}}catch(e){}}if(U&&route=='lb')loadBoard();if(U&&route=='games')loadDuels()}
 function loginBox(){$('modal').innerHTML='<div class="modal" onclick="if(event.target==this)$(\'modal\').innerHTML=\'\'"><div class="box"><h2>Log in or sign up</h2><p class="mut">Pick a username (3–16 letters, numbers or _) and a 6-digit PIN. New username? We’ll create your account. Existing one? Enter your PIN to continue. Don’t use your real name.</p><input type="text" id="un" maxlength="16" placeholder="Username" autocomplete="off"><input type="password" id="pin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" onkeydown="if(event.key==\'Enter\')doLogin()"><button class="btn" id="lgbtn" onclick="doLogin()">Let’s go</button> <button class="btn ghost" onclick="$(\'modal\').innerHTML=\'\'">Cancel</button></div></div>';$('un').focus()}
 async function doLogin(){var v=$('un').value.trim(),pin=$('pin').value.trim();
 if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){toast('Username: 3–16 letters, numbers or _');return}
@@ -579,4 +579,3 @@ function ovXp(){var e=$('ovxp');if(e&&U)e.textContent='Level '+lvl()+' · '+U.xp
 document.addEventListener('keydown',function(e){var o=$('gov');if(e.key=='Escape'&&o&&!o.hidden)closeGame()});
 var LXW=0;
 function loseXp(n){var m=Math.min(n,U.xp);if(m>0){U.xp-=m;sb.rpc('lose_xp',{n:m}).then(function(r){if(r&&r.error){U.xp+=m;toast('XP penalty not saved. Run the lose_xp SQL in Supabase.')}})}ovXp();try{render0()}catch(e){}}
-init();
