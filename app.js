@@ -409,14 +409,14 @@ return '<div class="card" style="margin-top:10px"><div style="display:flex;justi
 M.innerHTML='<div class="modal" onclick="if(event.target==this)closeM()"><div class="box" style="max-width:660px"><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">'+av(64,{name:d.username,av:d.avatar})+'<div style="flex:1"><h2>'+d.username+'</h2><div class="mut">Level '+lv+' · '+d.xp+' XP</div>'+(d.created_at?'<div class="src mut">Joined '+fd(d.created_at)+'</div>':'')+'<div class="bar"><i style="width:'+(d.xp%100)+'%"></i></div></div>'+rel+'</div>'
 +'<h3 style="margin-top:22px">Personal bests</h3><div class="card"><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td class="mut">'+r[1]+'</td></tr>'}).join('')+'</table></div><h3 style="margin-top:22px">Lessons</h3>'+mods+'<p style="text-align:right;margin-top:16px"><button class="btn ghost" onclick="closeM()">Close</button></p></div></div>'}
 function rnd(){return Math.random()-.5}
-function games(){function c(ch,t,d,f,l){return '<div class="card"><div class="chip">'+ch+'</div><h3>'+t+'</h3><p class="mut">'+d+'</p><button class="btn" onclick="'+f+'">'+(l||'Play')+'</button></div>'}
+function games(){function c(t,d,f,l){return '<div class="card"><h3>'+t+'</h3><p class="mut">'+d+'</p><button class="btn" onclick="'+f+'">'+(l||'Play')+'</button></div>'}
 return '<div class="gh"><div class="eyebrow">Practice</div><h1>Games</h1><p class="mut" style="font-size:18px">Every game is practice from memory. Each round earns XP. A wrong answer costs a little XP, but your total never drops below zero.</p></div><div class="grid ggrid">'
-+c('Q','Quiz Race','Answer correctly to move your racer. Beat the bots to the finish.','play(QUIZ,\'Quiz Race\',5)')
-+c('T/F','Myth Buster','Rapid true-or-false. Bust the AI myths before the bots do.','play(MYTH,\'Myth Buster\',5)')
-+c('Rx','Prompt Doctor','Pick the prompt that gets the best answer. This skill improves every AI result.','play(PROMPT,\'Prompt Doctor\',5)')
-+c('FC','Flashcard Sprint','Learn 10 key terms. Cards you miss come back soon, which helps them stick.','fcStart()')
-+c('M','Match Up','Match terms to definitions. Finish under 60 seconds for bonus XP.','muStart()')
-+c('BL','Quiz Blaster','Aim and shoot the correct answer while the targets drift and bounce. Beat each 60-second round to advance.','blStart()')+c('GM','Gem Match','Swap gems to score. Reach the points goal to unlock a question, and answer right for extra moves.','gmStart()')+c('VS','Friend Duels','Challenge a friend: play live together or send a duel to play later. Winners earn bonus XP.','$(\'duels\').scrollIntoView({behavior:\'smooth\'})','Open')
++c('Quiz Race','Answer correctly to move your racer. Beat the bots to the finish.','play(QUIZ,\'Quiz Race\',5)')
++c('Myth Buster','Rapid true-or-false. Bust the AI myths before the bots do.','play(MYTH,\'Myth Buster\',5)')
++c('Prompt Doctor','Pick the prompt that gets the best answer. This skill improves every AI result.','play(PROMPT,\'Prompt Doctor\',5)')
++c('Flashcard Sprint','Learn 10 key terms. Cards you miss come back soon, which helps them stick.','fcStart()')
++c('Match Up','Match terms to definitions. Finish under 60 seconds for bonus XP.','muStart()')
++c('Quiz Blaster','Aim and shoot the correct answer while the targets drift and bounce. Beat each 60-second round to advance.','blStart()')+c('Gem Match','Swap gems to score. Reach the points goal to unlock a question, and answer right for extra moves.','gmStart()')+c('Friend Duels','Challenge a friend: play live together or send a duel to play later. Winners earn bonus XP.','$(\'duels\').scrollIntoView({behavior:\'smooth\'})','Open')
 +'</div><div id="duels"></div>'}
 var FC=null;
 function fcStart(){gameOv('Flashcard Sprint');var q=TERMS.slice().sort(rnd).slice(0,10);FC={q:q,n:q.length,show:false,miss:0};fcDraw()}
